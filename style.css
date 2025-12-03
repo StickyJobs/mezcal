@@ -1,0 +1,192 @@
+/* --- VARIABLES Y COLORES --- */
+:root {
+    --color-jade: #00A86B; /* Verde Jade */
+    --color-jade-dark: #007A50; /* Jade oscuro para hover */
+    --color-cream: #FDF9F3; /* Crema suave / Agave */
+    --color-dark-text: #1a1a1a;
+    --font-serif: 'Crimson Text', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+/* --- ESTILOS BASE Y TIPOGRAFÍA --- */
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-dark-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.divider {
+    border: 0; 
+    height: 1px; 
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0));
+}
+
+/* Títulos */
+h1, h2, h3 {
+    font-family: var(--font-serif);
+    color: var(--color-dark-text);
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem); 
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-dark-text);
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: var(--color-jade-dark);
+}
+
+h3 {
+    color: var(--color-jade-dark);
+    font-size: 1.75rem;
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.tagline {
+    color: var(--color-jade-dark); 
+    font-weight: 500; 
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.lead-text {
+    font-size: 1.25rem; 
+    color: #555;
+    margin-bottom: 2rem;
+}
+
+/* Botón CTA (Verde Jade) */
+.cta-button {
+    display: inline-block;
+    background-color: var(--color-jade);
+    color: white;
+    padding: 1rem 3rem;
+    font-size: 1.15rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 9999px; 
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 168, 107, 0.4);
+    letter-spacing: 0.05em;
+}
+
+.cta-button:hover {
+    background-color: var(--color-jade-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 168, 107, 0.6);
+}
+
+/* --- MODELO 3D Y HERO LAYOUT --- */
+#hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    text-align: center;
+}
+
+model-viewer {
+    width: 100%;
+    height: 65vh; 
+    margin: 0 auto;
+    background-color: transparent;
+}
+
+@media (min-width: 1024px) {
+    #hero {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+    .hero-content {
+        order: 2;
+        padding-left: 3rem;
+    }
+    model-viewer {
+        order: 1;
+        height: 80vh;
+    }
+}
+
+/* --- SECCIONES DE PROCESO --- */
+.process-section {
+    padding: 4rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.process-step {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    text-align: left;
+}
+
+.process-step:nth-child(even) {
+    flex-direction: column-reverse;
+}
+
+.process-text {
+    padding: 0 1rem;
+}
+
+.process-step img, .process-step .illustration {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.glass-bg {
+    /* Dar un toque diferente a la sección de vidrio */
+    background-color: #f0f8ff; 
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Layout de Proceso para Desktop */
+@media (min-width: 768px) {
+    .process-step {
+        flex-direction: row; 
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+    .process-step:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+    .process-text {
+        flex: 1;
+        padding: 0 2rem;
+    }
+    .process-step img {
+        flex: 1;
+    }
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--color-dark-text);
+    color: var(--color-cream);
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
